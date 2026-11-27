@@ -1,0 +1,315 @@
+{
+  "info": {
+    "_postman_id": "00fe61b5-1df8-4162-a6f1-32e0af3806b8",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59273760",
+    "_collection_link": "https://go.postman.co/collection/59273760-00fe61b5-1df8-4162-a6f1-32e0af3806b8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "FrameWork",
+      "item": [
+        {
+          "name": "Shopper Profile",
+          "item": [
+            {
+              "name": "Create Profile",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set (\"Baseurl\",\"https://www.shoppersstack.com/shopping\");\npm.collectionVariables.set (\"endpoint\",\"/shoppers\");\nlet numn = Math.floor(Math.random()*1000000);\nlet randomemail1 = \"Ravi\"+ numn +\"@gmail.com\";\nlet randomphone = 9000000000 + numn;\nlet randompassword = \"password\" + numn;\npm.collectionVariables.set (\"randomemail1\",randomemail1);\npm.collectionVariables.set (\"randompassword\",randompassword);\npm.collectionVariables.set(\"randomphone\",randomphone);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"city\": \"Kolkata\",\r\n  \"country\": \"India\",\r\n  \"email\": \"{{randomemail1}}\",\r\n  \"firstName\": \"Ravi\",\r\n  \"gender\": \"MALE\",\r\n  \"lastName\": \"Bhardwaj\",\r\n  \"password\": \"{{randompassword}}\",\r\n  \"phone\": {{randomphone}},\r\n  \"state\": \"WestBengal\",\r\n  \"zoneId\": \"ALPHA\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Baseurl}}{{endpoint}}",
+                  "host": [
+                    "{{Baseurl}}{{endpoint}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Shopper Login",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Return All The Product",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "let jsonBody=pm.response.json();\r\nlet productId= jsonBody.data[1].productId;\r\npm.collectionVariables.set (\"ProductID\",ProductId)"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"Return all the product\", \"/product/alpha\");\npm.collectionVariables.set(\"endpoint2\", \"/products/alpha\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Baseurl}} {{endpoint2}}",
+                  "host": [
+                    "{{Baseurl}} {{endpoint2}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cmd Postman",
+      "item": [
+        {
+          "name": "Admin Register",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set (\"Baseurl\",\"https://www.shoppersstack.com/shopping\");\r\npm.collectionVariables.set (\"endpoint3\",\"/admin\");\r\nlet numn = Math.floor(Math.random()*1000000);\r\nlet randomemail1 = \"Ravi\"+ numn +\"@gmail.com\";\r\nlet randomphone = 9000000000 + numn;\r\nlet randompassword = \"password\" + numn;\r\npm.collectionVariables.set (\"randomemail1\",randomemail1);\r\npm.collectionVariables.set (\"randompassword\",randompassword);\r\npm.collectionVariables.set(\"randomphone\",randomphone);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Kolkata\",\n  \"country\": \"India\",\n  \"createdDateTime\": \"2026-11-26T06:06:22.043Z\",\n  \"dob\": \"2026-11-26T06:06:22.043Z\",\n  \"email\": \"{{randomemail1}}\",\n  \"firstName\": \"Ravi\",\n  \"gender\": \"MALE\",\n  \"imageId\": \"string\",\n  \"jwtToken\": \"string\",\n  \"lastName\": \"Bhardwaj\",\n  \"password\": \"{{randompassword}}\",\n  \"phone\": {{randomphone}},\n  \"role\": \"ADMIN\",\n  \"state\": \"Banglore\",\n  \"status\": \"ACTIVE\",\n  \"token\": \"string\",\n  \"zoneId\": \"ALPHA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Baseurl}}{{endpoint3}}",
+              "host": [
+                "{{Baseurl}}{{endpoint3}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin Login",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set (\"Baseurl\",\"https://www.shoppersstack.com/shopping\");\r\npm.collectionVariables.set (\"endpoint4\",\"/users/login\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let jsonBody=pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"{{randomemail1}}\",\r\n  \"password\": \"{{randompassword}}\",\r\n  \"role\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Baseurl}}{{endpoint4}}",
+              "host": [
+                "{{Baseurl}}{{endpoint4}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "Baseurl",
+      "value": ""
+    },
+    {
+      "key": "endpoint",
+      "value": ""
+    },
+    {
+      "key": "randomemail1",
+      "value": ""
+    },
+    {
+      "key": "randompassword",
+      "value": ""
+    },
+    {
+      "key": "randomphone",
+      "value": ""
+    },
+    {
+      "key": "endpoint1",
+      "value": ""
+    },
+    {
+      "key": "Return all the product",
+      "value": ""
+    },
+    {
+      "key": "endpoint2",
+      "value": ""
+    },
+    {
+      "key": "endpoint3",
+      "value": ""
+    },
+    {
+      "key": "endpoint4",
+      "value": ""
+    }
+  ]
+}
